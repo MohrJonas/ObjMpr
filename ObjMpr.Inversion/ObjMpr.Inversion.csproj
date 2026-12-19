@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Mohr.Jonas.ObjMpr.Inversion</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Mohr.Jonas.ObjMpr.Inversion</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Jonas Mohr</Authors>
+    <Description>Extension for ObjMpr that creates an inverse mapper, for example to map a view model back to a database entity.</Description>
+    <PackageTags>mapping;object-mapper;inverse</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/mohrjonas/objmpr</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mohrjonas/objmpr</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ObjMpr\ObjMpr.csproj" />
+  </ItemGroup>
+
+</Project>

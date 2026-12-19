@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Mohr.Jonas.ObjMpr</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Mohr.Jonas.ObjMpr</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Jonas Mohr</Authors>
+    <Description>Lightweight object-to-object mapper for .NET. Bindings are configured once with lambda expressions, for example to map a database entity to a view model.</Description>
+    <PackageTags>mapping;object-mapper;dto;viewmodel</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/mohrjonas/objmpr</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mohrjonas/objmpr</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ObjMpr.Inversion" />
+  </ItemGroup>
+</Project>

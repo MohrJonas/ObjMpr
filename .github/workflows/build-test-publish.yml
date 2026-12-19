@@ -1,0 +1,55 @@
+name: Build, test and publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore ObjMpr.slnx
+
+      - name: Build
+        run: dotnet build ObjMpr.slnx --no-restore -c Release
+
+      - name: Test
+        run: dotnet test ObjMpr.Tests/ObjMpr.Tests.csproj --no-restore --no-build -c Release
+
+  publish:
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine package version from tag
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Pack
+        run: |
+          dotnet pack ObjMpr/ObjMpr.csproj -c Release -p:Version=$VERSION -o nupkg
+          dotnet pack ObjMpr.Inversion/ObjMpr.Inversion.csproj -c Release -p:Version=$VERSION -o nupkg
+
+      - name: Push to nuget.org
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: dotnet nuget push "nupkg/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

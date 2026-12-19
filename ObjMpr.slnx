@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ObjMpr.Example/ObjMpr.Example.csproj" />
+  <Project Path="ObjMpr.Inversion/ObjMpr.Inversion.csproj" />
+  <Project Path="ObjMpr.Tests/ObjMpr.Tests.csproj" />
+  <Project Path="ObjMpr/ObjMpr.csproj" />
+</Solution>
