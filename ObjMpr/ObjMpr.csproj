@@ -14,9 +14,11 @@
     <PackageProjectUrl>https://github.com/mohrjonas/objmpr</PackageProjectUrl>
     <RepositoryUrl>https://github.com/mohrjonas/objmpr</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="ObjMpr.Inversion" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
